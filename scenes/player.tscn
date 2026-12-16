@@ -21,4 +21,5 @@ shape = SubResource("RectangleShape2D_dqkch")
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=1562560328]
 offset = Vector2(300, 0)
 limit_top = 0
-limit_right = 640
+limit_bottom = 640
+position_smoothing_speed = 1.84
