@@ -2,23 +2,47 @@
 
 [ext_resource type="Script" uid="uid://dd844imtyy0mm" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://b4eun2ebqynkv" path="res://icon.svg" id="2_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://bm28msujrs70s" path="res://scenes/sprite_0.png" id="2_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://5iskle6jd8dd" path="res://scenes/sprite_1.png" id="3_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://dq0d785a32wkh" path="res://scenes/sprite_2.png" id="4_fjrip"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dqkch"]
-size = Vector2(114, 114)
+[sub_resource type="SpriteFrames" id="SpriteFrames_smehm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qlg0r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_tuyoq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_fjrip")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
 
-[node name="Node2D" type="Node2D" unique_id=1410596348]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qlg0r"]
+radius = 23.0
+height = 54.0
 
-[node name="player" type="CharacterBody2D" parent="." unique_id=1997496418]
+[node name="player" type="CharacterBody2D" unique_id=1781985253]
 motion_mode = 1
 script = ExtResource("1_g2els")
 
-[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=1318694710]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=614148649]
+sprite_frames = SubResource("SpriteFrames_smehm")
+frame_progress = 0.43652424
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=295775117]
+visible = false
 texture = ExtResource("2_qhqgy")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=1687931304]
-shape = SubResource("RectangleShape2D_dqkch")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1182951478]
+shape = SubResource("CapsuleShape2D_qlg0r")
 
-[node name="Camera2D" type="Camera2D" parent="player" unique_id=1562560328]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2086486689]
 offset = Vector2(300, 0)
 limit_top = 0
 limit_bottom = 640
