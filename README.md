@@ -1,4 +1,4 @@
-# (Hack Club)[https://advent.hackclub.com/] Advent Day 2
+# [Hack Club](https://advent.hackclub.com/) Advent Day 2
 ## Flappy Mogger (Christmas Edition)
 
 Game built in Godot
