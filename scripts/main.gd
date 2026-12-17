@@ -19,7 +19,9 @@ var can_restart = false #NEW
 @onready var score_label = $UI/ScoreLabel #NEW
 @onready var message_label = $UI/MessageLabel #NEW
 
+
 func _ready() -> void: #NEW
+	$AudioStreamPlayer2D.play()
 	player.died.connect(_on_player_died)
 	#whenever the player emits "died", run the function at the bottom of this script
 
@@ -39,6 +41,7 @@ func _process(_delta: float) -> void:
 
 	#press space to try again once we've crashed (NEW)
 	if can_restart and Input.is_action_just_pressed("jump"):
+		$AudioStreamPlayer2D.play()
 		get_tree().reload_current_scene()
 
 func spawn_icicles(x: float) -> void:
@@ -54,6 +57,7 @@ func _on_scored() -> void: #NEW
 	score_label.text = str(score)
 
 func _on_player_died() -> void: #NEW
+	$AudioStreamPlayer2D.stop()
 	game_over = true
 	message_label.text = "rumor says: you cant click\npress space to try again"
 	message_label.show()

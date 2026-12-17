@@ -14,5 +14,6 @@ func _process(_delta: float) -> void:
 
 func _on_score_zone_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D:
+		$ScoreZone/gift.visible = false
 		scored.emit()
 		
